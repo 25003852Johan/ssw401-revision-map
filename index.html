@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSW401 中英對照互動腦圖</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/cards.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="site-name" href="index.html">SSW401</a>
+            <nav aria-label="主選單">
+                <a href="#map">腦圖</a>
+                <a href="#index">分支索引</a>
+                <a href="#sources">來源</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div id="overview">
+            <section class="intro">
+                <p class="label">香港社會工作 · 中英對照</p>
+                <h1>SSW401 互動腦圖</h1>
+                <p>撳圖上任一格，即放大嗰一格，同時打開圖解同考試答題重點。</p>
+            </section>
+            <section id="map" aria-labelledby="map-title">
+                
+                <div class="section-bar">
+                    <div><h2 id="map-title">原圖</h2><p class="hint" id="map-hint">撳一格睇放大講解；亦可用下方索引搜尋。</p></div>
+                    <div class="map-controls" aria-label="腦圖縮放">
+                        <button type="button" id="zoom-out" aria-label="縮小腦圖" disabled>−</button>
+                        <button type="button" id="zoom-reset">全圖</button>
+                        <button type="button" id="zoom-in" aria-label="放大腦圖">＋</button>
+                    </div>
+                </div>
+                <div id="map-window">
+                    <div id="map-image">
+                        <img src="images/mind-map.png" width="4800" height="3896" alt="香港社會工作中英對照手繪腦圖，五個分支由中央放射。" draggable="false">
+                    </div>
+                </div>
+                <div id="branch-shortcuts" class="branch-shortcuts" aria-label="開啟五大分支"></div>
+                <p class="hint">保留原圖。石硤尾大火、十年建屋計劃同保良局三格嘅日期，以卡片內嘅公開資料對照為準。</p>
+            </section>
+
+            <section id="index" aria-labelledby="index-title">
+                <h2 id="index-title">分支索引</h2>
+                <p class="hint">唔使逐格搵，用中文或英文關鍵字搜尋。</p>
+                <label for="query">搜尋節點</label>
+                <div class="search">
+                    <input type="search" id="query" placeholder="例如 綜援、IFSW、1978">
+                    <button type="button" id="clear-search" hidden>清除</button>
+                </div>
+                <div id="search-results" hidden><p id="result-count" role="status"></p><div id="result-list"></div></div>
+                <div id="branch-index"></div>
+            </section>
+
+            <section id="sources" aria-labelledby="sources-title">
+                <h2 id="sources-title">公開參考資料</h2>
+                <p>呢個係非官方溫習工具。內容係概念摘要同練習例子，唔代表官方考試範圍、最新福利申請資格或專業註冊要求。</p>
+                <ul id="public-source-list"></ul>
+            </section>
+        </div>
+
+        <section id="detail-view" aria-labelledby="detail-title" hidden>
+            <div class="detail-top">
+                <button type="button" id="back-to-map">← 返回腦圖</button>
+                <nav id="detail-path" aria-label="上層節點"></nav>
+            </div>
+            <div class="detail-grid">
+                <figure class="close-up">
+                    <figcaption><span class="label">原圖放大</span><span id="crop-caption"></span></figcaption>
+                    <div id="crop" role="img">
+                        <div id="crop-layer">
+                            <img id="crop-image" src="images/mind-map.png" width="4800" height="3896" alt="" draggable="false">
+                            <span id="crop-outline" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <p id="crop-help" class="hint">框住嘅就係你揀嗰一格。</p>
+                </figure>
+                <article class="study-card">
+                    <p class="label">SSW401 · 溫習卡</p>
+                    <h1 id="detail-title" tabindex="-1"><span id="detail-title-text"></span></h1>
+                    <p id="detail-english" lang="en"></p>
+                    <div class="explanation">
+                        <h2>點理解？</h2>
+                        <p id="detail-body"></p>
+                    </div>
+                    <figure class="diagram">
+                        <figcaption id="diagram-caption">一圖記住</figcaption>
+                        <ol id="diagram-steps"></ol>
+                    </figure>
+                    <section class="exam-note">
+                        <h2 id="exam-title">考試答題重點</h2>
+                        <p id="exam-body"></p>
+                    </section>
+                    <section id="detail-children" hidden>
+                        <h2>撳入下一層</h2>
+                        <div id="child-links"></div>
+                    </section>
+                    <section class="detail-sources">
+                        <h2>公開參考資料</h2>
+                        <ul id="detail-source-list"></ul>
+                    </section>
+                    <nav id="adjacent" aria-label="同層其他節點"></nav>
+                </article>
+            </div>
+        </section>
+        <noscript><p class="exam-note">請開啟 JavaScript，先可以撳節點同搜尋。</p></noscript>
+    </main>
+    <footer class="wrap">SSW401 · Introduction to Social Work</footer>
+</body>
+</html>
